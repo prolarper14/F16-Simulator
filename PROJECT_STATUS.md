@@ -1,6 +1,6 @@
 # Project status
 
-**Checked on 25 December 2026, after merging the HUD: `main` at `9ed4e6c`, 1302 tests pass.** What is happening now: [CURRENT_SESSION.md](CURRENT_SESSION.md). This file goes out of date as work continues. When it disagrees with Git, trust Git: [RESUME_INSTRUCTIONS.md](RESUME_INSTRUCTIONS.md) section 3 shows how to check.
+**Checked on 25 December 2026, after merging the HUD: `main` at `69d51fd`, 1302 tests pass.** What is happening now: [CURRENT_SESSION.md](CURRENT_SESSION.md). This file goes out of date as work continues. When it disagrees with Git, trust Git: [RESUME_INSTRUCTIONS.md](RESUME_INSTRUCTIONS.md) section 3 shows how to check.
 
 Related files: [TASKS.md](TASKS.md) (what is left), [AGENT_LOG.md](AGENT_LOG.md) (who did what), [RESUME_INSTRUCTIONS.md](RESUME_INSTRUCTIONS.md) (how to continue).
 
@@ -47,7 +47,7 @@ Keyboard ------>                                                             |
 
 ## Completed: on `main`
 
-1302 tests passed at `9ed4e6c`, and ruff was clean.
+1302 tests passed at `69d51fd`, and ruff was clean.
 
 | Feature | Where | Evidence |
 |---|---|---|

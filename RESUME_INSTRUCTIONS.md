@@ -133,7 +133,7 @@ The public copy on GitHub has a single starting commit. The full history exists 
 ```powershell
 cd C:\dev\F22_simulator
 uv sync
-uv run pytest                          # 1302 tests passed at 9ed4e6c
+uv run pytest                          # 1302 tests passed at 69d51fd
 uv run f22sim                          # Esc quits; the controls are in README.md
 uv run python -m f22sim.render.demo    # scripted flight
 ```

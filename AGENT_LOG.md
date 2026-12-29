@@ -1,6 +1,6 @@
 # Agent log
 
-**Checked on 25 December 2026, after merging the HUD (`9ed4e6c`): all agents have finished and all their work is merged.** What is happening now: [CURRENT_SESSION.md](CURRENT_SESSION.md). Roles and file ownership: [docs/AGENT_RESPONSIBILITIES.md](docs/AGENT_RESPONSIBILITIES.md).
+**Checked on 25 December 2026, after merging the HUD (`69d51fd`): all agents have finished and all their work is merged.** What is happening now: [CURRENT_SESSION.md](CURRENT_SESSION.md). Roles and file ownership: [docs/AGENT_RESPONSIBILITIES.md](docs/AGENT_RESPONSIBILITIES.md).
 
 How to read "verified":
 - **Verified:** the orchestrator ran the tests itself, and usually looked at pictures too.
@@ -25,12 +25,12 @@ The job lists are kept as history.
 ID `a1105508badf76410` · branch `m4-aero` · folder `C:\dev\F22_worktrees\aero`
 
 - **Files:** `src/f22sim/physics/tunnel_*.py`, `config/aircraft/f16/aero`, `config/aircraft/f16/AERODYNAMICS.md`, `tests/physics`.
-- **Completed and verified:** F-16A aerodynamics from NASA TP-1538, merged as `a2aa568`. Reviewed; the reviewer found nothing serious in the physics.
+- **Completed and verified:** F-16A aerodynamics from NASA TP-1538, merged as `6a38cc2`. Reviewed; the reviewer found nothing serious in the physics.
 - **Current job:**
   1. The speed brake's pitching moment at 55–60° angle of attack: NASA's table III (p. 65) and figure 47 (p. 27) disagree. Use the better supported one.
   2. Add NASA's yaw and roll push at high angles of attack (figure 45), fading out below them.
   3. The speed brake's lift at high Mach uses low-speed data and gives 3.55 g at Mach 1.2. Find data, or a justified and tagged estimate.
-- **State: finished, reviewed twice, merged as `371fb0c`.** The final design is described in `AERODYNAMICS.md`; point 1 and 3 above were solved differently: the brake now has its own estimated drag and no lift.
+- **State: finished, reviewed twice, merged as `16abc24`.** The final design is described in `AERODYNAMICS.md`; point 1 and 3 above were solved differently: the brake now has its own estimated drag and no lift.
 - **Remaining:** nothing.
 - **Coordination:** flight control must repeat its measurements on this.
 
@@ -39,7 +39,7 @@ ID `a1105508badf76410` · branch `m4-aero` · folder `C:\dev\F22_worktrees\aero`
 ID `a20b810fb2504349b` · branch `m4-flcs` · folder `C:\dev\F22_worktrees\flcs`
 
 - **Files:** `src/f22sim/flightcontrol`, `config/flightcontrol`, `tests/flightcontrol`.
-- **Completed and verified:** the F-16 flight computer from NASA TP-1538, at `907e6a6` (937 tests). Reviewed twice. The reviewers confirmed the gains, limits and spin prevention sign.
+- **Completed and verified:** the F-16 flight computer from NASA TP-1538, at `3cc3a77` (937 tests). Reviewed twice. The reviewers confirmed the gains, limits and spin prevention sign.
 - **Current job, from the second review:**
   1. Manual pitch override (`PilotCommand.pitch_override`, hold O) to rock out of a deep stall. No jump when pressed or released.
   2. Say honestly that the speed brake does not end every deep stall.
@@ -49,8 +49,8 @@ ID `a20b810fb2504349b` · branch `m4-flcs` · folder `C:\dev\F22_worktrees\flcs`
   6. Limit "within 2 m" to trimmed starts. State the achieved roll rate (211° per second measured, 308 commanded) and explain it.
   7. A test that catches a pseudo-alpha filter 10 times too fast.
   8. Treat broken (NaN) stick numbers as neutral.
-- **State: finished, reviewed three times, merged as `a2b6b77`; corrections at `472ec78` merged in `aaaf325`.** Everything below in this section is history.
-- **Earlier pause at `93e8ef3` (marked WIP).** On resuming, the orchestrator ran all tests: 999 pass, style clean, only owned files changed. The measurements below are reported by the agent only:
+- **State: finished, reviewed three times, merged as `4709391`; corrections at `15c9815` merged in `c207978`.** Everything below in this section is history.
+- **Earlier pause at `cc8b89a` (marked WIP).** On resuming, the orchestrator ran all tests: 999 pass, style clean, only owned files changed. The measurements below are reported by the agent only:
 
   | Point | State |
   |---|---|
@@ -67,7 +67,7 @@ ID `a20b810fb2504349b` · branch `m4-flcs` · folder `C:\dev\F22_worktrees\flcs`
 - **Orchestrator's findings on resuming:**
   - The gain now leaves NASA's figure 62(d) from 43 kPa. NASA's graph holds 0.45 up to 56 kPa. The change only protects against a delay the simulator does not have, so NASA's value should be restored up to 56 kPa.
   - The deep stall test allows 10° per second of yaw. The new aerodynamics give 14-18, so this test will probably fail after `m4-aero` is merged. Set the limit from the new measurement and explain it.
-- **For the reviewer:** the agent **loosened two test limits** in its last edits. Check that this is justified and does not hide a fault. Compare with `git diff 1dd50a0..93e8ef3 -- tests/flightcontrol`.
+- **For the reviewer:** the agent **loosened two test limits** in its last edits. Check that this is justified and does not hide a fault. Compare with `git diff a566eba..cc8b89a -- tests/flightcontrol`.
 - **Coordination:** needs the aerodynamics merged first. Until this branch is merged, the aircraft cannot be steered on `main`.
 
 ## 3. Cockpit
@@ -75,7 +75,7 @@ ID `a20b810fb2504349b` · branch `m4-flcs` · folder `C:\dev\F22_worktrees\flcs`
 ID `ab83b5158d108ba65` · branch `m4-cockpit` · folder `C:\dev\F22_worktrees\cockpit`
 
 - **Files:** `src/f22sim/render/f16_cockpit`, `cockpit_demo.py`, `F16_COCKPIT.md`, `world.py`, `tests/render/test_f16_cockpit.py`; at the snapshot also a small edit in `f16_exterior.py`.
-- **Completed and verified:** panels, dials and glancing at `6c11539` (656 tests, pictures seen). Reviewed once; one serious finding, the Mach dial, is fixed.
+- **Completed and verified:** panels, dials and glancing at `af6ca5e` (656 tests, pictures seen). Reviewed once; one serious finding, the Mach dial, is fixed.
 - **Current job, fitting it into the exterior:**
   1. Merge `main` and settle the conflicts in `world.py`. Keep the exterior's model choice and chase camera.
   2. Use `PILOT_EYE` from `f16_exterior.py` as the only eye position.
@@ -84,7 +84,7 @@ ID `ab83b5158d108ba65` · branch `m4-cockpit` · folder `C:\dev\F22_worktrees\co
   5. Check pictures in all directions, banked, inverted, and with moving surfaces.
   6. Give the HUD agent a clear place to attach to the glass, and document it.
   7. Show that the fault tests still work. 60 fps at 1080p.
-- **State: finished, reviewed twice, merged as `af9431e`.**
+- **State: finished, reviewed twice, merged as `730db01`.**
 - **Known gaps:** the speed brakes cannot be seen when looking back; moving only the thin sill trim is not caught by a test; the wing join at BL 137.5 was not checked for dots.
 - **Remaining:** nothing.
 - **Coordination:** land, sky and the chase view must stay identical. The HUD (4.5) waits for this.
@@ -117,9 +117,9 @@ They edit nothing. All have finished.
 | Engine | `a3cad4ed4961fef21` | Overstated wording, test gaps. Fixed |
 | Flight control, first | `a3cd96597aa9d4780` | Serious: wrong sign in spin prevention. Fixed |
 | Flight control, second | `ad8bc7070f9841b2d` | Fine in normal flight; two false claims in the document. Fixed |
-| Flight control, final (`64a3b80`) | `ad8bc7070f9841b2d` | Nothing serious; four untested spots and guide corrections. Fixed |
+| Flight control, final (`92785dd`) | `ad8bc7070f9841b2d` | Nothing serious; four untested spots and guide corrections. Fixed |
 | HUD | `a29574d103d58763f` | Serious: ladder numbers lost a digit. Fixed and rechecked |
-| Connecting work (`7d76363`) | `aa6b27491a6745af7` | Nothing serious; unclear joystick messages, crash view, test gaps. Fixed, the fixes not reviewed independently |
+| Connecting work (`089196a`) | `aa6b27491a6745af7` | Nothing serious; unclear joystick messages, crash view, test gaps. Fixed, the fixes not reviewed independently |
 | Aerodynamics | `aa95c5f04b40d3902` | Nothing serious in the physics; weak tests. Fixed |
 | Cockpit | `ab591268b5ea90771` | Serious: Mach dial unreadable. Fixed |
 | Speed brake follow-up | `a18c13a17d9a5f754` | Serious: the brake hardly slowed the aircraft. Fixed |

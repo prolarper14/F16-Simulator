@@ -1,13 +1,13 @@
 # Current session
 
-**25 December 2026. The realistic F-16A flies with its HUD: `main` at `9ed4e6c`, 1302 tests pass.** The short-term notes; the long-term ones are in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+**25 December 2026. The realistic F-16A flies with its HUD: `main` at `69d51fd`, 1302 tests pass.** The short-term notes; the long-term ones are in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Permission
 The four steps approved on 24 December and the HUD approved on 25 December are complete and merged. **Ask before starting anything new.** Pushing also needs the owner's permission.
 
 ## Done in this session
-- Merged, each after an independent review: speed brake and deep stall (`371fb0c`), cockpit (`af9431e`), flight computer (`a2b6b77`), connecting work (`aaaf325`), HUD (`9ed4e6c`).
-- 10-minute scripted flight in a visible window at `aaaf325`, before the HUD (4.6c): 60 fps, slowest 1% at 53, no frame over 50 ms, physics at most 1.63 ms per step. Memory in use did not grow; it was measured as working set, which Windows can shrink, so a slow leak is not fully excluded.
+- Merged, each after an independent review: speed brake and deep stall (`16abc24`), cockpit (`730db01`), flight computer (`4709391`), connecting work (`c207978`), HUD (`69d51fd`).
+- 10-minute scripted flight in a visible window at `c207978`, before the HUD (4.6c): 60 fps, slowest 1% at 53, no frame over 50 ms, physics at most 1.63 ms per step. Memory in use did not grow; it was measured as working set, which Windows can shrink, so a slow leak is not fully excluded.
 
 ## Running now
 No agents.
