@@ -1,0 +1,41 @@
+# Joystick and keyboard settings. Restart the simulator after a change.
+
+[joystick]
+enabled = true
+port = "auto"          # or a name such as "COM3"
+baud = 115200          # must match the firmware
+stale_after_s = 0.25   # no message for this long: controls go to neutral
+dead_zone_deg = 2.0    # tilt smaller than this does nothing
+max_tilt_deg = 35.0    # tilt that gives full control
+curve = 0.0            # 0 = straight, 1 = gentlest near the centre. The F-16's own
+                       # flight computer already makes the centre gentle
+invert_pitch = false
+invert_roll = false
+invert_yaw = false
+use_imu_yaw = false    # experimental: the compass is unreliable indoors
+
+[keyboard]
+throttle_rate_per_s = 0.5  # 0 to full throttle in 2 seconds
+stick_rate_per_s = 3.0     # how fast the arrow keys move the backup stick
+
+[keys]  # Panda3D key names, in lower case
+throttle_up = "shift"
+throttle_down = "control"
+afterburner = "b"
+speedbrake = "space"
+pitch_override = "o"       # hold: full tail movement, to rock out of a deep stall
+rudder_left = "q"
+rudder_right = "e"
+pitch_up = "arrow_down"    # like pulling a real stick back
+pitch_down = "arrow_up"
+roll_left = "arrow_left"
+roll_right = "arrow_right"
+recentre = "c"
+camera = "v"
+look_left = "a"            # hold to glance around in the cockpit
+look_right = "d"
+look_down = "s"
+look_back = "w"
+pause = "p"
+reset = "r"
+quit = "escape"

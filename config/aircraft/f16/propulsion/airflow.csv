@@ -1,0 +1,16 @@
+# Air swallowed by the F100 engine at full dry power, against the temperature of that air.
+# tag: estimated
+# source: worked out from NASA TP-1228 (1978), an F100-PW-100 in a test chamber:
+# https://ntrs.nasa.gov/citations/19780015152
+# Its figure 5 plots airflow against fan speed, not temperature. We took the highest airflow
+# without afterburner at each test condition, by eye to about 1 percent, and paired it with the
+# entering temperature that table I gives for that condition.
+# theta: temperature of the entering air / 288.15 K.
+# percent: airflow in percent of design, "corrected" to standard sea-level air.
+theta,percent
+0.875,105.7
+0.965,105.0
+1.027,101.0
+1.045,99.0
+1.176,90.0
+1.353,78.0

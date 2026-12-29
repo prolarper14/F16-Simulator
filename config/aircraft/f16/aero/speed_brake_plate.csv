@@ -1,0 +1,15 @@
+# Drag coefficient of a flat plate that stands out from a wall at 60 degrees, based on the area
+# seen from the front. Plate twice as long as wide (0.64 inch long), read by eye from the
+# figure, about +-0.02. The last value is held above Mach 1.3.
+# tag: published
+# source: A. R. Vick, NACA RM L57J23a, 1958, figure 7(a): https://ntrs.nasa.gov/citations/19930090297
+mach,drag
+0.2,1.17
+0.4,1.2
+0.6,1.245
+0.8,1.335
+0.9,1.42
+1,1.57
+1.1,1.605
+1.2,1.615
+1.3,1.61

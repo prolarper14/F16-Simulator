@@ -1,0 +1,30 @@
+# Pitching moment added by the fully open speed brake alone. Measured at low speed with the
+# tail at +25 degrees, fully nose-down. With the tail
+# at 0 or nose-up we use none, and in between a straight line: that part is our own guess.
+# The plates open equally up and down, so by themselves they should not turn the nose.
+# Read by eye from the figure, about +-0.004: speed brake open minus closed, leading-edge flap
+# down. The figure starts at 0 degrees and leaves its frame near 77: the first value is held
+# below 0, and the last at 80 and 90.
+# tag: published
+# source: NASA TP-1538 figure 47, printed page 174: https://ntrs.nasa.gov/citations/19800005879
+alpha_deg,cm
+-20,-0.027
+-15,-0.027
+-10,-0.027
+-5,-0.027
+0,-0.027
+5,-0.02
+10,-0.022
+15,-0.011
+20,0.018
+25,0.034
+30,0.015
+35,0.009
+40,-0.024
+45,-0.018
+50,-0.034
+55,-0.025
+60,-0.031
+70,-0.032
+80,-0.032
+90,-0.032

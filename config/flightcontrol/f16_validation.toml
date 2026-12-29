@@ -1,0 +1,136 @@
+# Flight control system for config/aircraft/f16_validation, the simplified textbook F-16.
+# The same as f16.toml, but without the three controls that this model lacks:
+# differential tail, leading-edge flaps and speed brake. They are marked "not in this model".
+# F16_FLIGHT_CONTROL.md explains it in plain language.
+#
+# Every value has a tag:
+#   published  copied from the named source (graphs: read by eye from the scan, about 2% error)
+#   estimated  our own calculation or educated guess
+#   tuned      ours, chosen so that it flies well
+#
+# Units and signs are NASA's: degrees, g, kPa. Surface angles are positive when they push the
+# nose down, the right wing up, or the nose left. "per_s" is how quickly a filter follows.
+# A list of points is a graph of straight lines; beyond its ends the last value is held.
+
+[sources]
+TP1538 = "L. T. Nguyen and others, Simulator Study of Stall/Post-Stall Characteristics of a Fighter Airplane With Relaxed Longitudinal Static Stability, NASA Technical Paper 1538, 1979: https://ntrs.nasa.gov/citations/19800005879"
+
+[stick]
+# The real stick senses force. Here 1 is full movement and stands for the force that gives the
+# full command: 142 N aft, 80 N forward, 75 N sideways, 489 N on a pedal. NASA's graphs also
+# ignore small forces (9, 8, 7 and 65 N). That dead zone is left out, because
+# config/controls.toml already has one. So 0 to 1 covers the forces from there to full command.
+smoothing_per_s = { value = 60.0, tag = "published", source = "TP1538, figures 62, 64, 65" }
+pitch_command_g = { value = [[-1.0, -4.0], [-0.32, -0.78], [0.0, 0.0], [0.19, 0.5], [1.0, 8.0]], tag = "published", source = "TP1538, figure 62(e), rescaled as described above" }
+roll_command_degps = { value = [[-1.0, -308.0], [-0.63, -80.0], [-0.31, -20.0], [0.0, 0.0], [0.31, 20.0], [0.63, 80.0], [1.0, 308.0]], tag = "published", source = "TP1538, figure 64(b), rescaled as described above" }
+rudder_command_deg = { value = [[-1.0, -30.0], [1.0, 30.0]], tag = "published", source = "TP1538, figure 65(b), rescaled as described above" }
+
+[pitch]  # figure 62. Commands are g added to the 1 g of level flight.
+# The diagram also has a pitch trim input. This simulator has no trim controls, so it is left
+# out, as are the roll and yaw trim inputs of figures 64 and 65 (see steady_g_per_alpha).
+max_increment_g = { value = 8.0, tag = "published", source = "TP1538, figures 62(a) and 63" }
+min_increment_g_by_kpa = { value = [[1.6, -1.0], [8.8, -4.0]], tag = "published", source = "TP1538, figure 62(b)" }
+command_smoothing_per_s = { value = 8.3, tag = "published", source = "TP1538, figure 62(a)" }
+alpha_min_deg = { value = -5.0, tag = "published", source = "TP1538, figure 62(a)" }
+alpha_max_deg = { value = 30.0, tag = "published", source = "TP1538, figure 62(a)" }
+alpha_smoothing_per_s = { value = 10.0, tag = "published", source = "TP1538, figure 62(a)" }
+tail_per_alpha = { value = 0.5, tag = "published", source = "TP1538, figure 62(a)" }
+# The alpha limiter takes g away from the pilot, first gently, then strongly.
+alpha_limit_soft_deg = { value = 15.0, tag = "published", source = "TP1538, figure 62(a) and page 34" }
+alpha_limit_soft_g_per_deg = { value = 0.322, tag = "published", source = "TP1538, figure 62(a) and page 34" }
+alpha_limit_hard_deg = { value = 20.4, tag = "published", source = "TP1538, figure 62(a) and page 34" }
+alpha_limit_hard_g_per_deg = { value = 1.0, tag = "published", source = "TP1538, figure 62(a)" }
+alpha_limit_rate_lead = { value = 0.7, tag = "published", source = "TP1538, figure 62(a)" }
+alpha_limit_rate_gain_by_kpa = { value = [[5.0, 1.0], [15.2, 0.35]], tag = "published", source = "TP1538, figure 62(c)" }
+washout_per_s = { value = 1.0, tag = "published", source = "TP1538, figure 62(a)" }
+rate_g_per_degps = { value = 0.334, tag = "published", source = "TP1538, figure 62(a)" }
+g_smoothing_per_s = { value = 50.0, tag = "published", source = "TP1538, figure 62(a)" }
+lead_ratio = { value = 3.0, tag = "published", source = "TP1538, figure 62(a)" }
+lead_pole_per_s = { value = 12.0, tag = "published", source = "TP1538, figure 62(a)" }
+loop_deg_per_g = { value = 1.5, tag = "published", source = "TP1538, figure 62(a)" }
+# Up to 56 kPa this is figure 62(d), where NASA's graph ends. The rest is ours: about the highest
+# gain that does not let the tail shake if it is 30% stronger than we think and one step (1/120 s)
+# late. With NASA's last value held, it shakes from about 60 kPa.
+loop_gain_by_kpa = { value = [[12.2, 1.0], [43.2, 0.45], [56.0, 0.45], [61.0, 0.36], [77.0, 0.285], [90.0, 0.225], [110.0, 0.185]], tag = "tuned", source = "TP1538, figure 62(d), continued" }
+integral_per_s = { value = 5.0, tag = "published", source = "TP1538, figure 62(a)" }
+integral_limit_deg = { value = 25.0, tag = "published", source = "TP1538, figure 62(a)" }
+tail_limit_deg = { value = 25.0, tag = "published", source = "TP1538, figure 62(a)" }
+windup_gain = { value = 5.0, tag = "published", source = "TP1538, figure 62(a)" }
+# Ours: 1 replaces the pilot's pitch trim wheel, so that level flight stays level at any alpha.
+steady_g_per_alpha = { value = 1.0, tag = "tuned" }
+
+[roll]  # figure 64
+command_smoothing_per_s = { value = 10.0, tag = "published", source = "TP1538, figure 64(a)" }
+command_easing = { value = 6.0, tag = "published", source = "TP1538, figure 64(a)" }
+command_easing_per_s = { value = 20.0, tag = "published", source = "TP1538, figure 64(a)" }
+rate_smoothing_per_s = { value = 50.0, tag = "published", source = "TP1538, figure 64(a)" }
+notch_top_s2 = { value = 4.0, tag = "published", source = "TP1538, figure 64(a)" }
+notch_top_s1 = { value = 64.0, tag = "published", source = "TP1538, figure 64(a)" }
+notch_bottom_s1 = { value = 80.0, tag = "published", source = "TP1538, figure 64(a)" }
+notch_s0 = { value = 6400.0, tag = "published", source = "TP1538, figure 64(a)" }
+aileron_per_degps = { value = 0.12, tag = "published", source = "TP1538, figure 64(a)" }
+loop_gain_by_kpa = { value = [[0.0, 1.0]], tag = "tuned" }
+aileron_limit_deg = { value = 21.5, tag = "published", source = "TP1538, figure 64(a)" }
+differential_tail_per_aileron = { value = 0.0, tag = "tuned" }  # not in this model; NASA: 0.25
+
+[roll_rate_limit]  # figures 26, 28 and 35(b): NASA's improved "control system C"
+low_pressure_kpa = { value = 10.5, tag = "published", source = "TP1538, figure 35(b)" }
+degps_per_kpa = { value = 11.5, tag = "published", source = "TP1538, figure 35(b)" }
+alpha_deg = { value = 15.0, tag = "published", source = "TP1538, figure 35(b)" }
+degps_per_alpha = { value = 4.0, tag = "published", source = "TP1538, figure 35(b)" }
+tail_down_deg = { value = 5.0, tag = "published", source = "TP1538, figure 35(b)" }
+degps_per_tail = { value = 4.0, tag = "published", source = "TP1538, figure 35(b)" }
+max_reduction_degps = { value = 228.0, tag = "published", source = "TP1538, figure 35(b)" }
+share_by_roll_degps = { value = [[30.0, 0.0], [50.0, 1.0]], tag = "published", source = "TP1538, figure 35(b)" }
+pseudo_alpha_per_degps = { value = 0.15, tag = "published", source = "TP1538, figure 28" }
+pseudo_alpha_smoothing_per_s = { value = 0.67, tag = "published", source = "TP1538, figure 28" }
+pseudo_alpha_deg = { value = [[3.0, 0.0], [8.4, 5.4]], tag = "published", source = "TP1538, figure 28" }
+
+[yaw]  # figure 65
+pedal_share_by_alpha_deg = { value = [[20.0, 1.0], [30.0, 0.0]], tag = "published", source = "TP1538, figure 65(a)" }
+pedal_share_by_roll_degps = { value = [[20.0, 1.0], [40.0, 0.0]], tag = "published", source = "TP1538, figure 35(a)" }
+rate_smoothing_per_s = { value = 50.0, tag = "published", source = "TP1538, figure 65(a)" }
+lead_ratio = { value = 3.0, tag = "published", source = "TP1538, figure 65(a)" }
+lead_pole_per_s = { value = 15.0, tag = "published", source = "TP1538, figure 65(a)" }
+washout_gain = { value = 1.5, tag = "published", source = "TP1538, figure 65(a)" }
+washout_per_s = { value = 1.0, tag = "published", source = "TP1538, figure 65(a)" }
+side_g_gain = { value = 19.32, tag = "published", source = "TP1538, figure 65(a)" }
+loop_gain = { value = 0.5, tag = "published", source = "TP1538, figure 65(a)" }
+# NASA's gain has no graph: 1 everywhere, for slow flight. From 48 kPa (280 m/s at sea level) ours is
+# about 20% below the highest that does not let the rudder shake if it is 30% stronger than we think
+# and one step (1/120 s) late.
+loop_gain_by_kpa = { value = [[48.0, 1.0], [61.0, 0.8], [77.0, 0.7], [90.0, 0.62], [105.0, 0.55]], tag = "tuned" }
+# Rudder per aileron = slope x alpha - graph(alpha) x graph(dynamic / static pressure)
+interconnect_per_alpha = { value = 0.075, tag = "published", source = "TP1538, figure 65(a) and page 35" }
+interconnect_offset_by_alpha_deg = { value = [[-10.0, 0.0], [0.0, 1.0], [10.0, 0.0]], tag = "published", source = "TP1538, figure 65(a)" }
+interconnect_offset_by_pressure_ratio = { value = [[0.187, 0.0], [1.129, 1.0]], tag = "published", source = "TP1538, figure 65(a)" }
+rudder_limit_deg = { value = 30.0, tag = "published", source = "TP1538, figure 65(a)" }
+
+[spin_prevention]  # figures 64 and 65: above this alpha the computer takes roll and yaw
+alpha_deg = { value = 29.0, tag = "published", source = "TP1538, figures 64(a) and 65(a)" }
+# Figure 64(a) prints a plus sign, which would roll against the yaw rate. The text says the
+# opposite: "the ailerons are applied in the direction of the yaw rate" (pages 25-26). In figure 46 a
+# yaw rate of about -20 deg/s goes with about +10 degrees of aileron, which is a roll to the same
+# side. The controller follows the text and figure 46. Only the size of the gain is used here.
+roll_degps_per_yaw_degps = { value = 8.34, tag = "published", source = "TP1538, figure 64(a)" }
+rudder_per_yaw_degps = { value = 0.75, tag = "published", source = "TP1538, figure 65(a)" }
+
+[leading_edge_flap]  # page 34
+per_alpha = { value = 1.38, tag = "published", source = "TP1538, page 34" }
+lead_ratio = { value = 2.0, tag = "published", source = "TP1538, page 34" }
+lead_pole_per_s = { value = 7.25, tag = "published", source = "TP1538, page 34" }
+per_pressure_ratio = { value = -9.05, tag = "published", source = "TP1538, page 34" }
+offset_deg = { value = 1.45, tag = "published", source = "TP1538, page 34" }
+# The report gives no lower limit. 0 keeps the flap inside NASA's wind tunnel data.
+min_deg = { value = 0.0, tag = "estimated" }
+max_deg = { value = 0.0, tag = "tuned" }  # not in this model; NASA: 25
+
+[speed_brake]  # fully open or closed, as the pilot asks
+open_deg = { value = 0.0, tag = "tuned" }  # not in this model; NASA: 60
+
+[pitch_override]  # the "pitch rocker" of pages 27 and 29: held, the stick moves the tail directly
+tail_deg = { value = 25.0, tag = "published", source = "TP1538, pages 27 and 29, figures 53 and 54" }
+# NASA says "in the deep-stall region" but gives no number. We use the angle where the computer
+# takes roll and yaw from the pilot anyway. Below it, the normal alpha and g limits stay.
+alpha_deg = { value = 29.0, tag = "estimated" }
+fade_s = { value = 0.25, tag = "estimated" }  # fades in and out, so the tail never jumps

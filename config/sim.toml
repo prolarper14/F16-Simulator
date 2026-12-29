@@ -1,0 +1,12 @@
+# Simulation settings. Restart the simulator after a change.
+
+[simulation]
+aircraft = "f16"             # a folder in config/aircraft
+step_hz = 120                # physics steps per second
+max_frame_time_s = 0.25      # after a longer freeze, simulated time is skipped
+
+[start]  # steady level flight; the throttle is worked out automatically
+altitude_m = 3000.0
+airspeed_mps = 200.0
+heading_deg = 0.0            # 0 north, 90 east
+fuel_kg = 2000.0

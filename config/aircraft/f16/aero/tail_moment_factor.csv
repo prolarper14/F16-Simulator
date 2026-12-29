@@ -1,0 +1,9 @@
+# Cm from the tables is multiplied by this.
+# tag: published
+# source: NASA TP-1538 table III, printed page 65: https://ntrs.nasa.gov/citations/19800005879
+tail_deg,factor
+-25,1
+-10,1
+0,1
+10,1
+25,0.95

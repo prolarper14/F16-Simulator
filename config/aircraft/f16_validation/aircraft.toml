@@ -1,0 +1,90 @@
+# F-16 validation model: tests our equations against published results.
+#
+# Every value has a tag:
+#   published  copied from the named source
+#   estimated  our own calculation or educated guess
+#   tuned      adjusted so that it flies well
+# Units and signs are those of the source, so the numbers can be compared directly.
+# The program converts them when loading.
+
+[sources]
+SL = "B. L. Stevens, F. L. Lewis, E. N. Johnson, Aircraft Control and Simulation, 3rd ed., Wiley 2016. Read through two transcriptions, not the book itself; they may not be fully independent of each other: https://pinetreelabs.github.io/archimedes/tutorials/f16/f16_01.html and https://github.com/stanleybak/AeroBenchVVPython. Equations and constants also in J. R. Leonard, Virginia Tech thesis 2003, appendix C: https://vtechworks.lib.vt.edu/server/api/core/bitstreams/ae1d41ea-6b4a-4d27-98b1-4f3da9e0774a/content"
+TP1538 = "L. T. Nguyen and others, NASA Technical Paper 1538, 1979: https://ntrs.nasa.gov/citations/19800005879"
+WIKI = "https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon, read 2026-12-24"
+
+[mass]
+# 1 / 1.57e-3 slug, about 20 490 lb. NASA TP-1538 used 20 500 lb. Neither separates the fuel.
+reference_mass_slug = { value = 636.942675, tag = "published", source = "SL" }
+# How much of that mass is fuel: chosen to equal the starting fuel in sim.toml.
+reference_fuel_kg = { value = 2000.0, tag = "estimated" }
+
+[inertia]  # constant: the effect of fuel on inertia is left out
+xx_slugft2 = { value = 9496.0, tag = "published", source = "TP1538" }
+yy_slugft2 = { value = 55814.0, tag = "published", source = "TP1538" }
+zz_slugft2 = { value = 63100.0, tag = "published", source = "TP1538" }
+xz_slugft2 = { value = 982.0, tag = "published", source = "TP1538" }
+
+[geometry]
+wing_area_ft2 = { value = 300.0, tag = "published", source = "TP1538" }
+wing_span_ft = { value = 30.0, tag = "published", source = "TP1538" }
+mean_chord_ft = { value = 11.32, tag = "published", source = "TP1538" }
+# Positions as a fraction of the mean chord, measured back from its front edge.
+table_reference_chord_fraction = { value = 0.35, tag = "published", source = "TP1538" }
+# Further back is less stable. 0.35 is the textbook's normal case.
+centre_of_gravity_chord_fraction = { value = 0.35, tag = "published", source = "SL" }
+
+[aerodynamics]  # the parts of the model given as single numbers rather than tables
+cz_per_tail_per_deg = { value = -0.0076, tag = "published", source = "SL" }  # -0.19 / 25
+cy_per_beta_per_deg = { value = -0.02, tag = "published", source = "SL" }
+cy_per_aileron_per_deg = { value = 0.00105, tag = "published", source = "SL" }  # 0.021 / 20
+cy_per_rudder_per_deg = { value = 0.0028666666666666667, tag = "published", source = "SL" }  # 0.086 / 30
+# The deflections for which the aileron and rudder tables were measured.
+aileron_reference_deg = { value = 20.0, tag = "published", source = "SL" }
+rudder_reference_deg = { value = 30.0, tag = "published", source = "SL" }
+
+# The tables cover alpha -10 to 45 degrees. Beyond them the aircraft gradually becomes a
+# simple shape that the air pushes back and turns nose-first. It plays no part in validation.
+[beyond_tables]
+broadside_cz_coefficient = { value = -2.14, tag = "published", source = "TP1538" }  # alpha 90
+broadside_cm_coefficient = { value = -0.618, tag = "published", source = "TP1538" }  # alpha 90
+tail_first_cx_coefficient = { value = 0.1, tag = "estimated" }
+cn_per_beta_per_deg = { value = 0.002, tag = "estimated" }
+# Damping of roll, pitch and yaw rate at alpha 90, used at every angle beyond the tables.
+clp_coefficient = { value = -0.2, tag = "published", source = "TP1538" }
+cmq_coefficient = { value = -4.04, tag = "published", source = "TP1538" }
+cnr_coefficient = { value = -0.15, tag = "published", source = "TP1538" }
+blend_deg = { value = 30.0, tag = "estimated" }  # how gradually
+
+[tail]
+limit_deg = { value = 25.0, tag = "published", source = "TP1538" }
+rate_limit_degps = { value = 60.0, tag = "published", source = "TP1538" }
+lag_s = { value = 0.0495, tag = "published", source = "TP1538" }
+
+[aileron]
+limit_deg = { value = 21.5, tag = "published", source = "TP1538" }
+rate_limit_degps = { value = 80.0, tag = "published", source = "TP1538" }
+lag_s = { value = 0.0495, tag = "published", source = "TP1538" }
+
+[rudder]
+limit_deg = { value = 30.0, tag = "published", source = "TP1538" }
+rate_limit_degps = { value = 120.0, tag = "published", source = "TP1538" }
+lag_s = { value = 0.0495, tag = "published", source = "TP1538" }
+
+[engine]
+spin_momentum_slugft2ps = { value = 160.0, tag = "published", source = "TP1538" }
+# The published models have no fuel use. These are rounded from figures on Wikipedia for
+# later versions of the engine (0.73 and 0.76 dry, 1.94 with afterburner), and are used
+# at every height and speed.
+dry_fuel_lb_per_lbf_h = { value = 0.75, tag = "estimated" }
+afterburner_fuel_lb_per_lbf_h = { value = 1.94, tag = "estimated" }
+idle_fuel_fraction = { value = 0.1, tag = "estimated" }  # of the flow at full dry thrust
+
+[warnings]
+# The angle at which the real flight computer stops the pilot from pulling further.
+stall_alpha_deg = { value = 25.0, tag = "published", source = "TP1538" }
+max_load_factor_g = { value = 9.0, tag = "published", source = "WIKI" }
+min_load_factor_g = { value = -3.0, tag = "estimated" }
+low_fuel_kg = { value = 450.0, tag = "estimated" }
+# Ground proximity: lower than this, or reaching the ground within this time.
+ground_height_m = { value = 150.0, tag = "estimated" }
+ground_time_s = { value = 8.0, tag = "estimated" }

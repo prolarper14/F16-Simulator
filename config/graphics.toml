@@ -1,0 +1,13 @@
+# Display settings. Restart the simulator after a change.
+
+[window]
+width = 1280
+height = 720
+fullscreen = false
+vsync = true
+show_frame_rate = true
+
+[view]
+quality = "medium"         # low, medium or high
+field_of_view_deg = 70.0   # measured from left to right
+view_distance_m = 40000.0  # haze thickness at sea level; you see further from high up

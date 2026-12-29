@@ -1,0 +1,16 @@
+# Downward force coefficient at zero sideslip and elevator
+# tag: published
+# source: SL, checked as described in VALIDATION.md
+alpha_deg,cz
+-10,0.77
+-5,0.241
+0,-0.1
+5,-0.416
+10,-0.731
+15,-1.053
+20,-1.366
+25,-1.646
+30,-1.917
+35,-2.12
+40,-2.248
+45,-2.229

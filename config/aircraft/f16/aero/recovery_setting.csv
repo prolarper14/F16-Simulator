@@ -1,0 +1,28 @@
+# NASA calls this the effect of the speed brake, but it is the effect of the whole deep stall
+# recovery setting: speed brake open 60 degrees, trailing-edge flaps down 20 degrees AND
+# leading-edge flap up, compared with normal. The cm column equals that difference in NASA's
+# figure 47 (tail at +25 degrees) at all 14 angles, within 0.003.
+# Used only when speed_brake_fraction in aircraft.toml is below 1.
+# tag: published
+# source: NASA TP-1538 table III, printed page 51 to 65: https://ntrs.nasa.gov/citations/19800005879
+alpha_deg,cx,cz,cm
+-20,-0.0101,-0.3858,-0.0034
+-15,-0.0101,-0.3858,-0.0034
+-10,-0.0101,-0.3858,-0.0034
+-5,-0.0101,-0.3858,-0.0034
+0,-0.0101,-0.3858,-0.0034
+5,-0.0358,-0.2685,0.0289
+10,-0.079,-0.3021,0.0215
+15,-0.1227,-0.4248,0.0122
+20,-0.1827,-0.2094,0.0241
+25,-0.1892,-0.0969,0.0263
+30,-0.1988,0.0438,-0.0163
+35,-0.2,0.0947,-0.0428
+40,-0.1874,0.0014,-0.0704
+45,-0.1673,-0.0097,-0.0844
+50,-0.1476,-0.0153,-0.0789
+55,-0.131,-0.052,-0.0603
+60,-0.1279,-0.001,-0.045
+70,-0.1325,-0.0202,-0.0578
+80,-0.125,-0.0369,-0.0107
+90,-0.125,-0.0369,-0.0107

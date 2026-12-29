@@ -1,0 +1,29 @@
+# Sideways push, roll and yaw of the straight aircraft at high angle of attack: no sideslip, all
+# controls neutral. Negative cn turns the nose left. Measured with the leading-edge flap down.
+# NASA took this out of its other tables and gives it separately, in figure 45.
+# The exact numbers are in the digital copy of NASA's tables (tail at +25 degrees, sideslip 0).
+# We checked them against the figure. Up to 25 degrees NASA calls them small enough to ignore,
+# and they are 0 here.
+# tag: published
+# source: NASA TP-1538 figure 45, printed page 170: https://ntrs.nasa.gov/citations/19800005879
+alpha_deg,cy,cl,cn
+-20,0,0,0
+-15,0,0,0
+-10,0,0,0
+-5,0,0,0
+0,0,0,0
+5,0,0,0
+10,0,0,0
+15,0,0,0
+20,0,0,0
+25,0,0,0
+30,-0.0141,0.0011,0.0006
+35,-0.0292,-0.0069,-0.0067
+40,-0.0845,-0.0039,-0.0144
+45,-0.0244,-0.0011,-0.0064
+50,-0.0186,-0.0008,-0.0089
+55,-0.0305,0.0079,-0.019
+60,-0.0423,-0.0033,-0.019
+70,-0.0289,0.0004,-0.004
+80,0.0035,0.0028,-0.0024
+90,0.0012,-0.0004,-0.0029

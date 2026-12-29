@@ -1,0 +1,156 @@
+# Realistic F-16A. The aerodynamic tables are in the aero folder; AERODYNAMICS.md explains them.
+#
+# Every value has a tag:
+#   published  copied from the named source
+#   estimated  our own calculation or educated guess
+#   tuned      adjusted so that it flies well
+# Units and signs are those of the source, so the numbers can be compared directly.
+# The program converts them when loading.
+
+[sources]
+SL = "B. L. Stevens, F. L. Lewis, E. N. Johnson, Aircraft Control and Simulation, 3rd ed., Wiley 2016. Read through two transcriptions, not the book itself; they may not be fully independent of each other: https://pinetreelabs.github.io/archimedes/tutorials/f16/f16_01.html and https://github.com/stanleybak/AeroBenchVVPython. Equations and constants also in J. R. Leonard, Virginia Tech thesis 2003, appendix C: https://vtechworks.lib.vt.edu/server/api/core/bitstreams/ae1d41ea-6b4a-4d27-98b1-4f3da9e0774a/content"
+TP1538 = "L. T. Nguyen and others, NASA Technical Paper 1538, 1979: https://ntrs.nasa.gov/citations/19800005879"
+WIKI = "https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon, read 2026-12-24"
+ICAS286 = "P. Hendrick and others, A Flight Thrust Deck for the F100 Turbofan of the F-16 Aircraft, ICAS 2008 paper 286: https://icas.org/ICAS_ARCHIVE/ICAS2008/PAPERS/286.PDF"
+TP1228 = "NASA Technical Paper 1228, Altitude Calibration of an F100 Turbofan Engine, 1978: https://ntrs.nasa.gov/citations/19780015152"
+TM85902 = "L. P. Myers, F. W. Burcham, NASA Technical Memorandum 85902, 1984: https://ntrs.nasa.gov/citations/19840016520"
+ELEGANCE = "A. L. Piccirillo, Elegance in Flight (F-16XL history), NASA, 2014, chapter 4: https://nasa.gov/wp-content/uploads/2015/06/elegance_in_flight.pdf"
+AEROSPACEWEB = "https://aerospaceweb.org/aircraft/fighter/f16/, F-16A figure, read 2026-12-24"
+
+[mass]
+empty_lb = { value = 15586.0, tag = "published", source = "ELEGANCE" }
+# Pilot with equipment 230, two AIM-9 missiles 380, gun ammunition 290, and launchers, oil and
+# fuel that cannot be used 500. Rounded guesses: no public loading sheet was found.
+pilot_and_load_lb = { value = 1400.0, tag = "estimated" }
+fuel_capacity_lb = { value = 6970.0, tag = "published", source = "AEROSPACEWEB" }  # internal
+# The weight at which the [inertia] values apply. It works out as half-full tanks.
+inertia_weight_lb = { value = 20500.0, tag = "published", source = "TP1538" }
+# Average distance of the fuel from the roll, pitch and yaw axes: guessed from the tanks lying
+# ahead of and behind the wing, and in it. No tank positions or weights were found. For the
+# same reason the centre of gravity stays put as fuel burns; the real one moves a little.
+fuel_roll_radius_ft = { value = 3.2, tag = "estimated" }
+fuel_pitch_radius_ft = { value = 6.0, tag = "estimated" }
+fuel_yaw_radius_ft = { value = 6.5, tag = "estimated" }
+
+[inertia]  # at mass.inertia_weight_lb and the centre of gravity below
+xx_slugft2 = { value = 9496.0, tag = "published", source = "TP1538" }
+yy_slugft2 = { value = 55814.0, tag = "published", source = "TP1538" }
+zz_slugft2 = { value = 63100.0, tag = "published", source = "TP1538" }
+xz_slugft2 = { value = 982.0, tag = "published", source = "TP1538" }
+
+[geometry]
+wing_area_ft2 = { value = 300.0, tag = "published", source = "TP1538" }
+wing_span_ft = { value = 30.0, tag = "published", source = "TP1538" }
+mean_chord_ft = { value = 11.32, tag = "published", source = "TP1538" }
+# Positions as a fraction of the mean chord, measured back from its front edge.
+table_reference_chord_fraction = { value = 0.35, tag = "published", source = "TP1538" }
+# Further back is less stable. 0.35 is the textbook's normal case.
+centre_of_gravity_chord_fraction = { value = 0.35, tag = "published", source = "SL" }
+
+# The control angles for which the tables in the aero folder were measured.
+[aerodynamics]
+aileron_reference_deg = { value = 20.0, tag = "published", source = "TP1538" }
+rudder_reference_deg = { value = 30.0, tag = "published", source = "TP1538" }
+flap_reference_deg = { value = 25.0, tag = "published", source = "TP1538" }
+# The opening of EACH plate, not of the pair together: photographs show it.
+speed_brake_reference_deg = { value = 60.0, tag = "published", source = "TP1538" }
+# All four plates together, measured from the drawing in figure 2, about +-5%.
+speed_brake_area_ft2 = { value = 14.1, tag = "estimated", source = "TP1538" }
+# The plates stand in air already slowed and disturbed by the wing, fuselage and tail. This is
+# the share of their drag in undisturbed air that is left. No report gives it: it is chosen to
+# give 0.030 at low speed, the middle of what NASA's F-16 model allows (0.02 to 0.04).
+speed_brake_slowed_air_fraction = { value = 0.63, tag = "estimated" }
+# 1 = our own speed brake: the drag of flat plates and no lift. 0 = NASA's table, which also
+# contains the flaps; see aero/recovery_setting.csv.
+speed_brake_fraction = { value = 1.0, tag = "estimated" }
+# The sideways push at high angles of attack (aero/asymmetry.csv). NASA flew its simulator
+# both with it, 1, and without it, 0.
+asymmetry_fraction = { value = 1.0, tag = "published", source = "TP1538" }
+
+# Corrections for flying faster than NASA's slow wind tunnel. 1 = on, 0 = off, for comparison.
+[mach_effects]
+lift_fraction = { value = 1.0, tag = "estimated" }  # aero/mach_cz.csv
+drag_fraction = { value = 1.0, tag = "estimated" }  # aero/mach_cx.csv
+lift_centre_fraction = { value = 1.0, tag = "estimated" }  # the rest: aero/mach_factors.csv
+sideslip_fraction = { value = 1.0, tag = "estimated" }
+damping_fraction = { value = 1.0, tag = "estimated" }
+controls_fraction = { value = 1.0, tag = "estimated" }  # and mach_aileron.csv, mach_rudder.csv
+
+# The tables cover alpha -20 to 90 degrees. Beyond them the aircraft gradually becomes a
+# simple shape that the air pushes back and turns nose-first. It plays no part in validation.
+[beyond_tables]
+broadside_cz_coefficient = { value = -2.14, tag = "published", source = "TP1538" }  # alpha 90
+broadside_cm_coefficient = { value = -0.618, tag = "published", source = "TP1538" }  # alpha 90
+tail_first_cx_coefficient = { value = 0.1, tag = "estimated" }
+cn_per_beta_per_deg = { value = 0.002, tag = "estimated" }
+# Damping of roll, pitch and yaw rate at alpha 90, used at every angle beyond the tables.
+clp_coefficient = { value = -0.2, tag = "published", source = "TP1538" }
+cmq_coefficient = { value = -4.04, tag = "published", source = "TP1538" }
+cnr_coefficient = { value = -0.15, tag = "published", source = "TP1538" }
+blend_deg = { value = 30.0, tag = "estimated" }  # how gradually
+
+[tail]
+limit_deg = { value = 25.0, tag = "published", source = "TP1538" }
+rate_limit_degps = { value = 60.0, tag = "published", source = "TP1538" }
+lag_s = { value = 0.0495, tag = "published", source = "TP1538" }
+
+[aileron]
+limit_deg = { value = 21.5, tag = "published", source = "TP1538" }
+rate_limit_degps = { value = 80.0, tag = "published", source = "TP1538" }
+lag_s = { value = 0.0495, tag = "published", source = "TP1538" }
+# The tail halves turn against each other by this share of the aileron angle: 5.375 / 21.5.
+tail_share_fraction = { value = 0.25, tag = "published", source = "TP1538" }
+
+[rudder]
+limit_deg = { value = 30.0, tag = "published", source = "TP1538" }
+rate_limit_degps = { value = 120.0, tag = "published", source = "TP1538" }
+lag_s = { value = 0.0495, tag = "published", source = "TP1538" }
+
+[leading_edge_flap]
+limit_deg = { value = 25.0, tag = "published", source = "TP1538" }  # positive down
+lower_limit_deg = { value = 0.0, tag = "published", source = "TP1538" }
+rate_limit_degps = { value = 25.0, tag = "published", source = "TP1538" }
+lag_s = { value = 0.136, tag = "published", source = "TP1538" }
+# In steady flight: 1.38 x alpha - 9.05 x dynamic pressure / static pressure + 1.45 degrees.
+schedule_alpha_coefficient = { value = 1.38, tag = "published", source = "TP1538" }
+schedule_pressure_deg = { value = 9.05, tag = "published", source = "TP1538" }
+schedule_offset_deg = { value = 1.45, tag = "published", source = "TP1538" }
+
+[speed_brake]
+limit_deg = { value = 60.0, tag = "published", source = "TP1538" }
+# NASA gives no speed: about two seconds to open fully is a guess.
+rate_limit_degps = { value = 30.0, tag = "estimated" }
+lag_s = { value = 0.1, tag = "estimated" }
+
+[engine]  # F100-PW-200. Thrust in flight is in the propulsion folder; see PERFORMANCE.md
+spin_momentum_slugft2ps = { value = 160.0, tag = "published", source = "TP1538" }
+# On a test stand at sea level, not installed in an aircraft. Only the fuel flow uses these.
+static_dry_thrust_lbf = { value = 14690.0, tag = "published", source = "ICAS286" }
+static_dry_fuel_lb_per_lbf_h = { value = 0.72, tag = "published", source = "ICAS286" }
+static_afterburner_thrust_lbf = { value = 23840.0, tag = "published", source = "ICAS286" }
+static_afterburner_fuel_lb_per_lbf_h = { value = 2.17, tag = "published", source = "ICAS286" }
+static_idle_fuel_lb_per_h = { value = 1040.0, tag = "published", source = "ICAS286" }
+# Warmer entering air means less fuel. Chosen to give the fuel flow measured in flight at
+# full dry power, 30 000 ft and about Mach 0.95 (ICAS286 table 2: 6196 lb per hour).
+fuel_temperature_exponent_coefficient = { value = 2.02, tag = "estimated" }
+# Below this temperature (as a share of 288.15 K) the engine is at its speed limit and the fuel
+# flow stops rising. The coldest point of TP1228 figure 5, where the airflow has levelled off.
+coldest_intake_theta_fraction = { value = 0.87, tag = "estimated" }
+# Afterburner fuel per kilogram of air, from Mach 0.8 up, compared with the test stand. Chosen
+# to give the 9.3 lb per second in ICAS286 figure 5 (Mach 0.82, 20 000 ft).
+afterburner_fuel_in_flight_fraction = { value = 0.835, tag = "estimated" }
+# Fitted to the part-power rows of ICAS286 table 1.
+part_power_fuel_dip_fraction = { value = 0.32, tag = "estimated" }
+# From lighting to full. TM85902 figure 7 shows a later F100 lighting 14 of its 16 segments in
+# about 3.5 s at 30 000 ft. The published simulation (TP1538) has no such delay.
+afterburner_rise_s = { value = 4.0, tag = "estimated" }
+
+[warnings]
+# The angle at which the real flight computer stops the pilot from pulling further.
+stall_alpha_deg = { value = 25.0, tag = "published", source = "TP1538" }
+max_load_factor_g = { value = 9.0, tag = "published", source = "WIKI" }
+min_load_factor_g = { value = -3.0, tag = "estimated" }
+low_fuel_kg = { value = 450.0, tag = "estimated" }
+# Ground proximity: lower than this, or reaching the ground within this time.
+ground_height_m = { value = 150.0, tag = "estimated" }
+ground_time_s = { value = 8.0, tag = "estimated" }
